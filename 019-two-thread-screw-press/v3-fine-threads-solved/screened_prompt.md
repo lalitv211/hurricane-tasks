@@ -1,0 +1,7 @@
+Photograph shows small hand screw press on the bench. Spindle is one piece of steel, cut with two single-start trapezoidal threads. Larger thread runs in tapped fixed block. Its lead is $2.00 \, \text{mm}$ and its pitch diameter $15.0 \, \text{mm}$. Smaller thread runs in tapped slide, with lead $1.50 \, \text{mm}$ and pitch diameter $9.25 \, \text{mm}$. Slide rides on two guide bars that keep it from turning, and its pad presses specimen against end block.
+
+On both threads the flank makes $15.0^{\circ}$ with plane normal to spindle axis, measured in axial section, and coefficient of friction on the flanks is $\mu = 0.120$. Thread friction is treated in the usual power-screw way, with load carried at pitch diameter and effective friction coefficient $\frac{\mu}{\cos 15.0^{\circ}}$. Friction at guide bars, at the pad and everywhere else is left out, and so is weight of the parts.
+
+Operator turns the handle slowly, so that slide moves steadily toward end block and squeezes the specimen. What torque is needed on the handle at the moment when specimen pushes back on the pad with $5.00 \, \text{kN}$?
+
+The answer should be expressed in $\text{N} \, \text{m}$. Report your final answer as a $3$ significant figure number without units. Any intermediate calculations should be carried out to $6$ significant figures. All unstated fundamental physical constants should be used to $4$ significant figures.
