@@ -18,7 +18,7 @@ This file has two parts. Part A tells you, the browser agent, what to do on the 
 - Never invent a response, a final answer or a value. If you cannot read a response, say so to the user.
 - Do not reload the page or navigate away while a block is running.
 - Write the justification in plain, human words (the user's voice guide, humanism.md). No em dash or en dash, no curly quotes. Do not use words like comprehensive, robust, crucial, ensure, utilize, leverage, furthermore, moreover or delve, and no bold lead-ins. Mix short and long sentences, and leave out "the" and "a" where the sentence still reads clearly. The four labels Where:, What:, Why: and Impact: stay as they are.
-- All math in the justification is KaTeX inside single dollar signs. Write every number as `$8.48136$`, with units as `$8.48136 \, \text{N} \, \text{m}$`, and fractions as `\frac{a}{b}`, never `a/b`. Use no Unicode math symbols such as ×, −, ≈, °, µ or λ: write `\times`, `-`, `\approx`, `^{\circ}`, `\mu`, `\lambda` inside `$...$`.
+- All math in the justification is KaTeX inside single dollar signs. Write every number as `$1912.25$`, with units as `$6.00 \, \text{mm}$`, and fractions as `\frac{a}{b}`, never `a/b`. Use no Unicode math symbols such as ×, −, ≈, °, µ or λ: write `\times`, `-`, `\approx`, `^{\circ}`, `\mu`, `\lambda` inside `$...$`.
 
 ## A3. Running the models
 - A block can take 15 to 45 minutes. Check the page every few minutes until the response text and its final answer are shown.
@@ -26,10 +26,9 @@ This file has two parts. Part A tells you, the browser agent, what to do on the 
 - If a block shows "Model did not return a response", click **try again** at most twice. If it still returns nothing, that slot counts as **NO RESPONSE**; go on.
 
 ## A4. Judging each response
-- The correct answer (GTFA) is **8.48** (N m; golden solution value $8.48136$).
-- A response is **correct** if its final answer lies between **8.32** and **8.64**, both included (the 2 % rule). A correct response is never a failure, even if its reasoning has flaws.
-- A response is **wrong** if its final answer lies outside 8.32 to 8.64. One exception: a response whose own working reaches a value between 8.32 and 8.64 but writes it in another form (for example $8.5$ or $8480 \, \text{N} \, \text{mm}$) is correct; never select it as a failure.
-- A response that gives two answers ("13.3, or 8.48 if the threads are the same hand") is judged by the one it reports as its final answer.
+- The correct answer (GTFA) is **1910** ($\text{mm}^3 \, \text{s}^{-1}$; golden solution value $1912.25$).
+- A response is **correct** if its final answer lies between **1872** and **1948**, both included (the 2 % rule). A correct response is never a failure, even if its reasoning has flaws.
+- A response is **wrong** if its final answer lies outside 1872 to 1948. One exception: a response whose own working reaches a value between 1872 and 1948 but writes it in another form (for example $1912.3$, $1.91 \times 10^{3}$ or $1.91 \, \text{mL} \, \text{s}^{-1}$) is correct; never select it as a failure.
 - Write down for each of the three slots (Block 1 - Response 1, Block 2 - Response 1, Block 2 - Response 2): its final answer, and CORRECT, WRONG or NO RESPONSE.
 
 Stop conditions (do not fill the four failure fields; report to the user and stop):
@@ -39,31 +38,32 @@ Stop conditions (do not fill the four failure fields; report to the user and sto
 ## A5. Model Failure Identification and Model Failure Selection
 - **Model Failure Identification:** tick every slot whose answer is WRONG. Do not tick correct slots or NO RESPONSE slots. If a "Confirm Model Failure" box appears, tick it.
 - **Model Failure Selection** (the radio list "Pick one failed response to justify"): pick one WRONG slot, by this order of preference:
-  1. a response that takes the two threads as opposite hands (slide moving $7 \, \text{mm}$ per turn, answer near $13.3$), most of all one that says it saw the crests of the two threads lean opposite ways;
-  2. a response with same-hand threads but a wrong torque for the small thread (answers near $1.90$ or $6.75$);
-  3. any other WRONG response.
+  1. a response that takes the screw as single-start, lead equal to the $3.00 \, \text{mm}$ pitch (answer near $2340$), most of all one that never looks at how the thread ridges run in the photograph;
+  2. a response that reads the thread from the photograph but gets three or four starts (answers near $1530$ or $1250$);
+  3. a response with the $6.00 \, \text{mm}$ lead but a wrong mechanics step (for example no thread friction, near $3080$);
+  4. any other WRONG response.
   If two slots tie, take Block 1 - Response 1, then Block 2 - Response 1.
 - The Error Type and the first justification block refer to the selected slot.
 
 ## A6. Finding the error and the Error Type
 True reading of the photograph (Image 1):
-- Larger thread is seen between handle hub and fixed block, and again for a short length where spindle leaves fixed block. Smaller thread runs from plain neck into slide.
-- On both threads the crests seen on camera side lean the same way: upper end of each crest is nearer the handle than its lower end, about $7^{\circ}$ from perpendicular to spindle axis.
-- Same lean on both means same hand. In one turn spindle advances $4.00 \, \text{mm}$ through fixed block and slide backs $3.00 \, \text{mm}$ along spindle, so slide advances $1.00 \, \text{mm}$.
-- Large thread works against the load, $T_1 = 7.61733 \, \text{N} \, \text{m}$. Small thread slides with the load helping but is self-locking, $T_2 = 0.864029 \, \text{N} \, \text{m}$. Total $8.48136 \, \text{N} \, \text{m}$ (golden solution Steps 5 to 12).
+- Thread crests on the lead screw are one pitch apart, $3.00 \, \text{mm}$.
+- One thread ridge, followed across the visible face of the screw from its upper outline to its lower outline, moves along the screw by about one crest spacing, toward the end block. That is half a turn, so one full turn moves the ridge by two crest spacings.
+- So two ridges are interleaved: the thread is two-start and the lead is $L = 2 \times 3.00 = 6.00 \, \text{mm}$. A single-start thread would move the ridge by only half a crest spacing across the visible face.
+- With $L = 6.00 \, \text{mm}$: $\tan\lambda = 0.181891$, thread factor $0.313202$, load torque $1.91792 \, \omega$, $\omega = 2.83296 \, \text{rad} \, \text{s}^{-1}$, flow $1912.25 \, \text{mm}^3 \, \text{s}^{-1}$ (golden solution Steps 2 to 13).
 
 Match the response's answer to the routes below, then check its text.
 
 | Response's answer | What the response did (check this against its text) | Error Type to select |
 |---|---|---|
-| about $13.3$ ($13.3303$), says the crests lean opposite ways | Read the two threads as opposite hands, so slide moves $7.00 \, \text{mm}$ per turn and both threads work against the load | Geometric relation error |
-| about $13.3$, never looks at the crests | Took the threads as opposite hands without reading the photograph | Unextracted given / prior override |
-| about $1.90$ ($1.90433$) | Same hand, but subtracted the raising torque of the small thread, $7.61733 - 5.71300$ | Reasoning error (image read correctly) |
-| about $6.75$ ($6.75330$) | Same hand, but subtracted the lowering torque, $7.61733 - 0.864029$ | Reasoning error (image read correctly) |
-| about $0.796$ ($0.795775$) | Left friction out, $\frac{F (L_1 - L_2)}{2 \pi}$ | Reasoning error (image read correctly) |
-| about $8.22$ ($8.21901$) | Same hand, but used $\mu = 0.120$ without the factor $\frac{1}{\cos 15.0^{\circ}}$ | Reasoning error (image read correctly) |
+| about $2340$ ($2337.36$) | Took lead equal to pitch, $3.00 \, \text{mm}$ (single-start), without reading how the ridges run in the photograph: $\tan\lambda = 0.0909457$, thread factor $0.217638$, load torque $0.666363 \, \omega$, $\omega = 6.92550 \, \text{rad} \, \text{s}^{-1}$ | Unextracted given / prior override |
+| about $2340$, after looking at the thread | Looked at the ridges but judged the thread single-start | Figure-based quantitative estimation error |
+| about $1530$ ($1528.22$) or $1250$ ($1253.92$) | Read three starts (lead $9.00 \, \text{mm}$) or four starts (lead $12.0 \, \text{mm}$) | Figure-based quantitative estimation error |
+| about $3080$ ($3082.59$) | Lead $6.00 \, \text{mm}$ but no thread friction, torque taken as $\frac{F L}{2 \pi}$ | Reasoning error (image read correctly) |
+| about $4230$ ($4232.35$) | Lead $3.00 \, \text{mm}$ and no thread friction | Unextracted given / prior override |
+| about $2370$ ($2373.97$) | Lead $3.00 \, \text{mm}$ and friction coefficient $0.120$ without the $\frac{1}{\cos 15.0^{\circ}}$ factor | Unextracted given / prior override |
 
-If nothing fits, choose "Other" and say why in the justification. If the response's value is not in the table, do not compute a new value yourself: quote the response's own value and give the correct $8.48136 \, \text{N} \, \text{m}$.
+If nothing fits, choose "Other" and say why in the justification. If the response's value is not in the table, do not compute a new value yourself: quote the response's own value and give the correct $1912.25 \, \text{mm}^3 \, \text{s}^{-1}$.
 
 ## A7. Writing the Model Failure Justification
 - Write one block of four paragraphs (**Where**, **What**, **Why**, **Impact**, each starting with that word and a colon) for the selected slot first. Then add one more such block for each other WRONG slot, each block opened by a line with that slot's label (the reviewers ask that every failed response is justified separately).
@@ -71,20 +71,20 @@ If nothing fits, choose "Other" and say why in the justification. If the respons
 - **Where:** the exact step or sentence of the response where the error happens. Quote a few words of it.
 - **What:** the specific error and the concept it misapplies, with the true reading or rule from A6.
 - **Why:** state the chosen Error Type by its name, and why this is a reasoning failure and not an arithmetic or formatting slip.
-- **Impact:** how the error leads to the wrong answer, with the response's own value and the correct $8.48136 \, \text{N} \, \text{m}$ (GTFA $8.48$).
+- **Impact:** how the error leads to the wrong answer, with the response's own value and the correct $1912.25 \, \text{mm}^3 \, \text{s}^{-1}$ (GTFA $1910$).
 - Every number you compute or quote from A6 keeps its digits as given there (six significant figures). Never write a computed number with seven or more significant figures: the Science Judge flags it as a major error. Quote the response's own numbers exactly as it wrote them.
-- Example for the opposite-hands route. Replace every part in angle brackets with what the selected response actually wrote, and change the rest wherever the response did something different. Never keep a quote the response does not contain:
+- Example for the single-start route. Replace every part in angle brackets with what the selected response actually wrote, and change the rest wherever the response did something different. Never keep a quote the response does not contain:
 
-Where: <slot label>, in the step where it settles the hand of the two threads ("<a few words quoted from that step>"), it takes large and small thread as opposite hands and lets slide move $7.00 \, \text{mm}$ per turn.
+Where: <slot label>, in the step where it sets the screw travel per turn ("<a few words quoted from that step>"), it takes lead equal to the $3.00 \, \text{mm}$ pitch.
 
-What: Photograph shows the opposite. On both threads the crests seen on camera side lean the same way, upper end nearer the handle, about $7^{\circ}$ from perpendicular to spindle axis. Same lean on one spindle seen from one side means same hand. So in one turn spindle advances $4.00 \, \text{mm}$ through fixed block while slide backs $3.00 \, \text{mm}$ along spindle, and slide advances only $1.00 \, \text{mm}$. Small thread then slides with the load helping, and its torque is $F \frac{d_2}{2} \tan(\phi' - \lambda)$, not $F \frac{d_2}{2} \tan(\phi' + \lambda)$.
+What: Response treats pitch as lead, which holds only for a single-start thread, and never checks the thread in the photograph. There, crests are one pitch apart, and one ridge followed across the visible face of the screw, from upper outline to lower outline, moves along the screw by about one crest spacing. That is half a turn. A full turn moves the ridge by two crest spacings, so two ridges are interleaved and lead is $L = 2 \times 3.00 = 6.00 \, \text{mm}$. A single-start thread would show a shift of only half a crest spacing.
 
-Why: This is Geometric relation error. Response states a lean for the small thread that the figure does not show, and builds the kinematics of the press on it. Its friction formulas and arithmetic are fine, so the miss is in reading the spatial relation between the two helices, not a slip.
+Why: This is Unextracted given / prior override. Response follows the habit that a screw quoted by its pitch is single-start and so skips the lead the photograph gives. Its power-screw formula, Poiseuille law and motor line are all fine; the wrong lead comes from not using the image, not from a slip.
 
-Impact: With opposite hands the small thread gets $5000 \times 0.00525 \times 0.217638 = 5.71300 \, \text{N} \, \text{m}$ in place of $0.864029 \, \text{N} \, \text{m}$, and the total comes out as <its own value>. Response reports <its final answer>, while correct torque is $8.48136 \, \text{N} \, \text{m}$, reported as $8.48$.
+Impact: With $3.00 \, \text{mm}$ lead, $\tan\lambda = 0.0909457$, thread factor is $0.217638$ and load torque is $0.666363 \, \omega$, so the motor settles at $\omega = 6.92550 \, \text{rad} \, \text{s}^{-1}$ and flow comes out as <its own value>. With the true $6.00 \, \text{mm}$ lead, load torque is $1.91792 \, \omega$, $\omega = 2.83296 \, \text{rad} \, \text{s}^{-1}$ and flow is $1912.25 \, \text{mm}^3 \, \text{s}^{-1}$, reported as $1910$. Response reports <its final answer>.
 
-- For a response that never looks at the crests, the What paragraph says that the hand is not in the text and has to be read from the crest lean, and the Error Type is Unextracted given / prior override.
-- For a response with same-hand threads but a wrong torque sum (answers near $1.90$, $6.75$, $0.796$ or $8.22$), the What paragraph names the wrong step from A6, gives the right one (golden solution Steps 8 to 12) and the Error Type is Reasoning error (image read correctly).
+- For a response that looked at the ridges but still took one start, or read three or four starts, the What paragraph explains the shift of one crest spacing across the visible face (half a turn) and the Error Type is Figure-based quantitative estimation error.
+- For a response with the $6.00 \, \text{mm}$ lead but a mechanics error, the What paragraph names the wrong step from A6, gives the right one (golden solution Steps 5 to 13) and the Error Type is Reasoning error (image read correctly).
 
 ## A8. Report to the user in the chat, then stop
 - For each slot: its final answer and CORRECT, WRONG or NO RESPONSE.
@@ -114,19 +114,21 @@ N/A
 N/A
 
 ## Prompt
-Photograph shows a hand operated screw press.
+Photograph shows a bench syringe pump built for viscous liquids. Gearmotor on the left turns steel lead screw through a coupling. Screw runs in bronze nut fixed in the carriage, which rides on two guide bars and pushes plunger into steel barrel held in the end block. Liquid leaves through the needle on the right, into open air.
 
-The spindle is a single piece of steel with two single start trapezoidal threads. A larger thread is in a fixed, tapped block and has a lead of $4.00 \, \text{mm}$ and pitch diameter of $14.0 \, \text{mm}$. A smaller thread is in a tapped sliding part and has a lead of $3.00 \, \text{mm}$ and pitch diameter of $10.5 \, \text{mm}$. This slide is supported by two guides which prevent it rotating and is used to push a test specimen against a fixed end block.
+Lead screw has trapezoidal thread with pitch $3.00 \, \text{mm}$ and pitch diameter $10.5 \, \text{mm}$. Thread flank makes $15.0^{\circ}$ with plane normal to screw axis, measured in axial section, and coefficient of friction between screw and nut is $\mu = 0.120$. Thread friction is treated in the usual power-screw way, with load carried at pitch diameter and effective friction coefficient $\frac{\mu}{\cos 15.0^{\circ}}$.
 
-For both threads the thread flanks are inclined at $15.0^{\circ}$ to a plane perpendicular to the screw axis, measured in axial cross-section. The coefficient of friction between the thread flanks and their respective partners is $\mu = 0.120$. As with conventional power screws the load acts at the pitch diameter and an effective coefficient of friction of $\frac{\mu}{\cos 15.0^{\circ}}$ is used. Friction at the guides, and at the pad and elsewhere is neglected as is the mass of all components. Take $\pi$ as $3.14159265$.
+Barrel bore is $30.0 \, \text{mm}$ in diameter. Needle is straight tube with bore $1.00 \, \text{mm}$ in diameter and $50.0 \, \text{mm}$ long. Liquid is Newtonian and incompressible, with viscosity $\eta = 1.20 \, \text{Pa} \, \text{s}$. Flow in the needle is fully developed laminar flow over its whole length, and pressure drop anywhere else is left out.
 
-To operate the machine, an operator slowly rotates the handle causing the slide to advance towards the end block and compress the test specimen against it. What torque must be applied to the handle when the specimen exerts a force of $5.00 \, \text{kN}$ on the pad?
+At its output shaft the gearmotor has a straight-line torque-speed characteristic, from stall torque $6.00 \, \text{N} \, \text{m}$ to no-load speed $30.0 \, \text{rad} \, \text{s}^{-1}$. Friction at plunger seal, guide bars and bearings is left out, and so is weight of the parts. Use $\pi = 3.14159265$.
 
-The answer should be expressed in $\text{N} \, \text{m}$. Report your final answer as a $3$ significant figure number without units. Any intermediate calculations should be carried out to $6$ significant figures. All unstated fundamental physical constants should be used to $4$ significant figures.
+Motor is switched on and pump settles to steady running. What volume flow rate leaves the needle?
+
+The answer should be expressed in $\text{mm}^3 \, \text{s}^{-1}$. Report your final answer as a $3$ significant figure number without units. Any intermediate calculations should be carried out to $6$ significant figures. All unstated fundamental physical constants should be used to $4$ significant figures.
 
 
 ## Final Answer
-8.48
+1910
 
 ## Model Failure Identification
 TO FILL by the agent (Part A, A5). Nothing to paste here.
@@ -141,62 +143,66 @@ TO FILL by the agent (Part A, A6). Nothing to paste here.
 TO FILL by the agent (Part A, A7). Nothing to paste here.
 
 ## Golden Solution
-Step 1: Figure layout (observation). Image 1 is a photograph of the press seen from the front and from above. Steel base plate carries three blocks in a row. From left to right these are fixed block, slide and end block. Two guide bars run from fixed block to end block and pass through slide. Short round specimen sits between pad on right face of slide and end block.
+Step 1: Given data from the prompt. Thread: trapezoidal, pitch $p = 3.00 \, \text{mm}$, pitch diameter $d_2 = 10.5 \, \text{mm}$, flank angle $15.0^{\circ}$, friction coefficient $\mu = 0.120$. Barrel bore $D = 30.0 \, \text{mm}$. Needle bore radius $a = 0.500 \, \text{mm}$, length $l = 50.0 \, \text{mm}$. Viscosity $\eta = 1.20 \, \text{Pa} \, \text{s}$. Gearmotor stall torque $T_s = 6.00 \, \text{N} \, \text{m}$, no-load speed $\omega_0 = 30.0 \, \text{rad} \, \text{s}^{-1}$. Unknown is steady flow rate $Q$. Lead of the screw is not in the prompt and has to come from the photograph.
 
-Step 2: Spindle (observation). Spindle is horizontal and runs from left to right. At its left end sit a black hub and a cross bar handle. Larger thread starts at the hub, passes through fixed block and shows again for a short length on the right of fixed block. Then comes a short plain neck. Smaller thread runs from the neck into slide.
+Step 2: Thread in the photograph (observation). Lead screw is bare between bearing block and carriage, and again between carriage and end block. Thread crests show as light ridges, evenly spaced along the screw, one pitch apart. Ridges lean. One ridge, followed across the visible face of the screw from its upper outline to its lower outline, ends about one crest spacing further along the screw, toward the end block.
 
-Step 3: Lean of the crests (observation). On the side of the spindle that faces the camera, thread crests show as short bright lines across the spindle. On larger thread each crest leans so that its upper end is nearer the handle than its lower end, about $7^{\circ}$ from perpendicular to spindle axis. On smaller thread the crests lean the same way, upper end nearer the handle, by about the same angle.
+Step 3: Number of starts (interpretation). Visible face is half the circumference, so going from upper outline to lower outline is half a turn about the screw axis. A helical ridge advances by lead $L$ in one turn, so by $\frac{L}{2}$ in half a turn. Step 2 gives $\frac{L}{2} = p$, so $L = 2 p$. Lead is $n p$ for a thread with $n$ starts [1], so $n = 2$: two ridges are interleaved. A single-start thread would shift by only $\frac{p}{2}$ across the visible face.
 
-Step 4: Hand of the threads. A helix seen from one side shows its near half only, and the direction in which that half leans is set by the hand of the helix. Both threads sit on one spindle and are seen from the same side, and both lean the same way. So the two threads have the same hand. With the upper end of each crest toward the left, both are right-hand threads.
+Step 4: Lead. $L = 2 \times 3.00 = 6.00 \, \text{mm}$. One turn of the screw moves the carriage by $6.00 \, \text{mm}$, not $3.00 \, \text{mm}$.
 
-Step 5: Kinematics. Let handle turn once in the direction that screws the spindle into fixed block, toward end block. Spindle advances by lead $L_1 = 4.00 \, \text{mm}$. Slide can't turn, and its thread has the same hand, so the same turn moves slide back along spindle by $L_2 = 3.00 \, \text{mm}$. Slide advances by $L_1 - L_2 = 1.00 \, \text{mm}$ toward end block, which is the motion the prompt describes.
+Step 5: Lead angle at pitch diameter [1]. $\tan\lambda = \frac{L}{\pi d_2} = \frac{6.00}{\pi \times 10.5} = \frac{6.00}{32.9867} = 0.181891$.
 
-Step 6: Axial forces. Specimen pushes slide toward the handle with $F = 5000 \, \text{N}$. Guide bars and pad carry no friction and parts have no weight, so the thread in slide passes the whole of $F$ to spindle, and the thread in fixed block passes it on to fixed block. Both threads carry axial load $F$.
+Step 6: Effective friction coefficient. With flank at $15.0^{\circ}$, normal force on the flank is larger than axial load by $\frac{1}{\cos 15.0^{\circ}}$, so $\mu' = \frac{\mu}{\cos 15.0^{\circ}} = \frac{0.120}{0.965926} = 0.124233$.
 
-Step 7: Power-screw relations [1]. Unwrap one turn of a thread at its pitch diameter $d$: it is an inclined plane of lead angle $\lambda$, with $\tan\lambda = \frac{L}{\pi d}$. With effective friction coefficient $\mu' = \frac{\mu}{\cos 15.0^{\circ}} = \tan\phi'$, the torque to move a thread against its axial load $F$ is $T = F \frac{d}{2} \tan(\phi' + \lambda)$. When the load acts along the motion, the torque is $T = F \frac{d}{2} \tan(\phi' - \lambda)$, and it stays positive as long as $\phi' > \lambda$ (self-locking thread).
+Step 7: Screw torque against the load [1]. Carriage is driven against plunger force $F$, the same case as raising a load with a power screw. Force balance on the thread, taken as an inclined plane of angle $\lambda$ with friction $\mu'$, gives $T = F \frac{d_2}{2} \frac{\tan\lambda + \mu'}{1 - \mu' \tan\lambda}$. Thread factor is $k = \frac{0.181891 + 0.124233}{1 - 0.124233 \times 0.181891} = \frac{0.306125}{0.977403} = 0.313202$.
 
-Step 8: Which case each thread is in. In fixed block, spindle moves toward end block while the load on it points toward the handle. Large thread works against its load. In slide, the nut moves along spindle toward the handle, and the load on the nut also points toward the handle. Small thread slides with the load helping.
+Step 8: Kinematics. With screw speed $\omega$, plunger speed is $v = \frac{L \omega}{2 \pi} = 9.54930 \times 10^{-4} \, \omega$ in $\text{m} \, \text{s}^{-1}$, with $\omega$ in $\text{rad} \, \text{s}^{-1}$. Barrel area is $A_p = \frac{\pi D^2}{4} = \frac{\pi \times 0.0300^2}{4} = 7.06858 \times 10^{-4} \, \text{m}^2$. Liquid is incompressible, so $Q = A_p v$.
 
-Step 9: Friction and lead angles. $\cos 15.0^{\circ} = 0.965926$, so $\mu' = \frac{0.120}{0.965926} = 0.124233$. For large thread $\pi d_1 = 43.9823 \, \text{mm}$ and $\tan\lambda_1 = \frac{4.00}{43.9823} = 0.0909457$. For small thread $\pi d_2 = 32.9867 \, \text{mm}$ and $\tan\lambda_2 = \frac{3.00}{32.9867} = 0.0909457$. Lead angles are equal, and $\mu' > \tan\lambda$, so both threads are self-locking.
+Step 9: Needle resistance (Hagen-Poiseuille law) [2]. Fully developed laminar flow in a round tube gives pressure drop $\Delta p = R_h Q$ with $R_h = \frac{8 \eta l}{\pi a^4} = \frac{8 \times 1.20 \times 0.0500}{\pi \times (5.00 \times 10^{-4})^4} = \frac{0.480}{1.96350 \times 10^{-13}} = 2.44462 \times 10^{12} \, \text{Pa} \, \text{s} \, \text{m}^{-3}$.
 
-Step 10: Large thread. $\tan(\phi' + \lambda_1) = \frac{\tan\lambda_1 + \mu'}{1 - \mu' \tan\lambda_1} = \frac{0.215179}{1 - 0.0112985} = \frac{0.215179}{0.988702} = 0.217638$. Then $T_1 = 5000 \times 0.00700 \times 0.217638 = 7.61733 \, \text{N} \, \text{m}$.
+Step 10: Plunger force. Needle opens to air and air also sits behind the plunger, so only $\Delta p$ loads it: $F = \Delta p A_p = R_h A_p^2 v$. Here $A_p^2 = 4.99649 \times 10^{-7} \, \text{m}^4$ and $R_h A_p^2 = 1.22145 \times 10^{6} \, \text{N} \, \text{s} \, \text{m}^{-1}$, so $F = 1.22145 \times 10^{6} \times 9.54930 \times 10^{-4} \, \omega = 1166.40 \, \omega$ in $\text{N}$.
 
-Step 11: Small thread. $\tan(\phi' - \lambda_2) = \frac{\mu' - \tan\lambda_2}{1 + \mu' \tan\lambda_2} = \frac{0.0332873}{1.01130} = 0.0329154$. Then $T_2 = 5000 \times 0.00525 \times 0.0329154 = 0.864029 \, \text{N} \, \text{m}$.
+Step 11: Load torque. $T = F \frac{d_2}{2} k = 1166.40 \, \omega \times 5.25 \times 10^{-3} \times 0.313202 = 1.91792 \, \omega$ in $\text{N} \, \text{m}$. Load torque is proportional to speed, with $c = 1.91792 \, \text{N} \, \text{m} \, \text{s} \, \text{rad}^{-1}$.
 
-Step 12: Handle torque. Both torques resist the turning of the spindle, so they add: $T = T_1 + T_2 = 7.61733 + 0.864029 = 8.48136 \, \text{N} \, \text{m}$.
+Step 12: Operating point. Motor line is $T_m = T_s \left( 1 - \frac{\omega}{\omega_0} \right) = 6.00 - 0.200 \, \omega$. Steady running means $T_m = T$: $6.00 - 0.200 \, \omega = 1.91792 \, \omega$, so $\omega = \frac{6.00}{2.11792} = 2.83296 \, \text{rad} \, \text{s}^{-1}$.
 
-Step 13: Check by work [2]. Without friction one turn would need $\frac{F (L_1 - L_2)}{2 \pi} = \frac{5000 \times 0.00100}{6.28319} = 0.795775 \, \text{N} \, \text{m}$. The result is about ten times larger, as expected for two self-locking threads that both rub under full load while slide gains only $1.00 \, \text{mm}$ per turn.
+Step 13: Flow rate. $v = 9.54930 \times 10^{-4} \times 2.83296 = 2.70528 \times 10^{-3} \, \text{m} \, \text{s}^{-1}$ and $Q = A_p v = 7.06858 \times 10^{-4} \times 2.70528 \times 10^{-3} = 1.91225 \times 10^{-6} \, \text{m}^3 \, \text{s}^{-1} = 1912.25 \, \text{mm}^3 \, \text{s}^{-1}$.
 
-Step 14: Conclusion. Torque needed on the handle is $8.48136 \, \text{N} \, \text{m}$, which is $8.48 \, \text{N} \, \text{m}$ to three significant figures.
+Step 14: Checks. Pressure in the barrel is $\Delta p = R_h Q = 4.67473 \times 10^{6} \, \text{Pa}$ and plunger force is $F = 3304.37 \, \text{N}$. Motor torque is $6.00 - 0.200 \times 2.83296 = 5.43341 \, \text{N} \, \text{m}$, so motor power is $5.43341 \times 2.83296 = 15.3926 \, \text{W}$. Thread efficiency is $\frac{\tan\lambda}{k} = \frac{0.181891}{0.313202} = 0.580747$, and hydraulic power $\Delta p \, Q = 8.93925 \, \text{W}$ divided by it gives $15.3926 \, \text{W}$ again. Power balance closes.
 
-References: [1] Budynas and Nisbett, Shigley's Mechanical Engineering Design, McGraw-Hill; [2] Juvinall and Marshek, Fundamentals of Machine Component Design, Wiley.
+Step 15: Comparison with a single-start reading. With $L = 3.00 \, \text{mm}$ one would get $\tan\lambda = 0.0909457$, $k = 0.217638$, load torque $0.666363 \, \omega$, $\omega = 6.92550 \, \text{rad} \, \text{s}^{-1}$ and $Q = 2337.36 \, \text{mm}^3 \, \text{s}^{-1}$, which is $22.2309 \, \%$ above the true value. Longer lead moves more liquid per turn but loads the motor about $2.87820$ times harder per unit speed, and the pump ends up slower.
 
-Final Answer: $8.48$
+Step 16: Rounding to $3$ significant figures gives $1910$.
+
+Final Answer: $1910$
 
 ## References
-[1] Budynas, R. G., and Nisbett, J. K. Shigley's Mechanical Engineering Design, 10th edition. McGraw-Hill Education. https://www.mheducation.com/highered/product/shigley-s-mechanical-engineering-design-budynas-nisbett/M9780073398204.html . Required to solve: True. Why it helps: gives torque to raise and to lower a load with a power screw, and the change of friction coefficient by the flank angle for Acme and trapezoidal threads. Steps 7, 10 and 11 use it. Locator: Chapter 8, Section 8-2, The Mechanics of Power Screws.
+[1] Budynas, R. G. and Nisbett, J. K. Shigley's Mechanical Engineering Design, McGraw-Hill Education. https://www.mheducation.com/highered/product/shigley-s-mechanical-engineering-design-budynas-nisbett/M9780073398211.html . Required to solve: True. Why it helps: defines pitch and lead and gives lead as number of starts times pitch for multiple threads. It also derives the torque of a power screw driven against its load, with the flank angle correction. Steps 3, 5 and 7 use it. Locator: Chapter 8, Section 8-1 (thread standards and definitions) and Section 8-2 (mechanics of power screws).
 
-[2] Juvinall, R. C., and Marshek, K. M. Fundamentals of Machine Component Design, 6th edition. Wiley. https://www.wiley.com/en-us/Fundamentals+of+Machine+Component+Design%2C+6th+Edition-p-9781119320760 . Required to solve: False. Why it helps: treats power screws by force balance on the unwrapped thread and by work per turn, which is the check in Step 13. Locator: Chapter 10, Section 10.3, Power Screws.
+[2] Batchelor, G. K. (2000). An Introduction to Fluid Dynamics. Cambridge University Press. https://doi.org/10.1017/CBO9780511800955 . Required to solve: True. Why it helps: gives steady laminar flow in a tube of circular section and its flux, $Q = \frac{\pi a^4 \Delta p}{8 \eta l}$. Step 9 uses it. Locator: Chapter 4, Section 4.2 (steady unidirectional flow, Poiseuille flow in a circular tube).
 
 ## Image Description
-Photograph of small hand screw press on a bench, seen from the front and from above. Steel base plate carries three blocks in a row: fixed block on the left, slide in the middle, end block on the right. Two round guide bars run from fixed block to end block and pass through slide. Short round specimen sits between pad on right face of slide and end block.
+Bench photograph of screw-driven syringe pump on a base plate, seen from the front and from above.
 
-Spindle is horizontal and runs from left to right. At its left end are a black hub and a cross bar handle with brass ends. Larger thread starts at the hub, passes through fixed block and shows again for a short length on the right of fixed block. Then comes a short plain neck of smaller diameter. Smaller thread runs from the neck into slide, and does not come out on the far side.
+From left to right along one axis sit dark gearmotor, short output shaft with brass coupling, low bearing block, then lead screw running to tall end block on the right. Tall carriage block sits on the screw about midway between bearing block and end block. Two plain round guide bars run parallel to the screw, lower down, one in front of it and one behind, from bearing block through carriage to end block. Higher up, carriage carries small round pusher with thin plunger rod that enters steel barrel. Barrel passes through upper part of end block and ends on the right in brass hub with thin straight needle.
 
-On the side of the spindle facing the camera, thread crests show as short bright lines across the spindle, with dark grooves between them. On larger thread each crest leans a little: its upper end is nearer the handle than its lower end, about $7^{\circ}$ away from perpendicular to spindle axis. On smaller thread the crests lean in the same direction, upper end nearer the handle, and by about the same angle. Crests on smaller thread are closer together than on larger thread.
+Lead screw is bare in two places, between bearing block and carriage, and between carriage and end block. Its thread shows as light ridges with darker grooves between them. Ridges are evenly spaced along the screw. Spacing from crest to crest is one thread pitch, $3.00 \, \text{mm}$ by the prompt, and screw is about $4$ crest spacings across. Ridges lean, they are not rings square to the screw axis. One ridge, followed across visible face of the screw from upper outline to lower outline, ends about one crest spacing further along the screw, on the side of the end block. Every ridge does the same, on both bare lengths.
+
+No scale, label or dimension is written anywhere in the photograph.
 
 
 ## Distractor 1
-13.3
+2340
 
 ## Distractor 2
-1.90
+1530
 
 ## Distractor 3
-6.75
+1250
 
 ## Distractor 4
-0.796
+3080
 
 ## Distractor 5
-8.22
+4230

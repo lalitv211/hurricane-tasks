@@ -1,10 +1,10 @@
-"""Ray-traced bench photograph of a hand screw press with a two-thread spindle.
+"""Ray-traced bench photograph of a screw-driven syringe pump.
 
-Usage: image1.py [OUT.png] [--W 2000 --H 1500 --ss 2] [--hand2 -1]
-Units mm. World axes: x along the spindle (handle at -x), y away from the camera, z up.
-Spindle: Tr 16 x 4 thread (right-hand) running in the fixed block, plain neck, Tr 12 x 3 thread running in
-the slide. --hand2 sets the hand of the smaller thread: -1 left-hand (the task figure), +1 right-hand.
-The slide rides on two guide bars and presses a specimen against the end block.
+Usage: image1_source.py [OUT.png] [--W 2400 --H 1500 --ss 2] [--starts 2 --pitch 3.0]
+Units mm. World axes: x along the lead screw (motor at -x), y away from the camera, z up.
+Lead screw: trapezoidal thread, major diameter 12, crest spacing (pitch) 3.00, --starts interleaved threads
+(the task figure has 2, so the lead is 6.00). Carriage with the nut rides on two guide bars and pushes the
+plunger of a steel barrel held in the end block; a needle leaves the barrel on the right.
 """
 import argparse, math, os, sys
 import numpy as np
@@ -12,15 +12,16 @@ from PIL import Image, ImageFilter
 
 ap = argparse.ArgumentParser()
 ap.add_argument("out", nargs="?", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "image1.png"))
-ap.add_argument("--W", type=int, default=2000)
+ap.add_argument("--W", type=int, default=2400)
 ap.add_argument("--H", type=int, default=1500)
 ap.add_argument("--ss", type=int, default=2)
 ap.add_argument("--seed", type=int, default=23)
 ap.add_argument("--hand1", type=int, default=+1)
-ap.add_argument("--hand2", type=int, default=-1)
+ap.add_argument("--starts", type=int, default=2)
+ap.add_argument("--pitch", type=float, default=3.0)
 args = ap.parse_args()
 rng = np.random.default_rng(args.seed)
-ZS = 42.0     # spindle axis height
+ZS = 34.0     # spindle axis height
 
 # ---------------- primitives (all rays of one camera share the origin o) ----------------
 def hit_capsule(o, d, A, B, r):
@@ -95,7 +96,7 @@ def _unused_needle(o, d, c, half_len, half_w):
 def thread_radius(P, x0, rmaj, depth, lead, hand):
     """Radius of a trapezoidal thread surface at the points P (profile 30 deg included, crest = root width)."""
     phi = np.arctan2(P[:, 2] - ZS, P[:, 1])          # right-hand angle about +x
-    u = ((P[:, 0] - x0)/lead - hand*phi/(2*np.pi)) % 1.0
+    u = (((P[:, 0] - x0)/lead - hand*phi/(2*np.pi))*args.starts) % 1.0
     v = np.abs(u - 0.5)*2.0
     h = np.clip((0.634 - v)/0.268, 0.0, 1.0)
     return rmaj - depth*(1.0 - h), h
@@ -145,24 +146,26 @@ def add_box(lo, hi, mat):
 def add_thread(x0, x1, rmaj, depth, lead, hand):
     add("thread", (x0, x1, rmaj, depth, lead, hand), M_THREAD, [0.5*(x0 + x1), 0, ZS], 0.5*(x1 - x0) + rmaj)
 
-add_box([-70, -48, 0], [150, 48, 10], M_BASE)                      # base plate
-add_box([-40, -38, 10], [-10, 38, 70], M_BLOCK)                    # fixed block (tapped Tr 16 x 4)
-add_box([122, -38, 10], [144, 38, 70], M_BLOCK)                    # end block
-add_box([58, -38, 14], [86, 38, 68], M_BLOCK)                      # slide (tapped Tr 12 x 3)
+ZB = 66.0                                                           # barrel axis height
+add_box([-160, -48, 0], [150, 48, 10], M_BASE)                     # base plate
+add_box([-150, -24, 10], [-84, 24, 14], M_BLOCK)                   # motor foot
+add_cyl([-146, 0, ZS], [-88, 0, ZS], 20.0, M_HUB)                  # motor
+add_cyl([-88, 0, ZS], [-64, 0, ZS], 17.0, M_STEEL)                 # gearbox
+add_cyl([-64, 0, ZS], [-40, 0, ZS], 4.0, M_STEEL)                  # output shaft
+add_cyl([-58, 0, ZS], [-44, 0, ZS], 9.0, M_BRASS)                  # coupling
+add_box([-40, -38, 10], [-18, 38, 56], M_BLOCK)                    # bearing block
+add_box([44, -38, 14], [72, 38, 84], M_BLOCK)                      # carriage with the nut
+add_box([122, -38, 10], [144, 38, 88], M_BLOCK)                    # end block, holds barrel and end bearing
 for yb in (-25.0, 25.0):
-    add_cyl([-10, yb, 24], [122, yb, 24], 5.0, M_BAR)              # guide bars
-THREADS = [(-112.0, 8.0, 8.0, 2.25, 4.0, args.hand1), (16.0, 82.0, 6.0, 1.75, 3.0, args.hand2)]
+    add_cyl([-18, yb, 22], [122, yb, 22], 5.0, M_BAR)              # guide bars
+THREADS = [(-18.0, 122.0, 6.0, 1.75, args.pitch*args.starts, args.hand1)]
 for th in THREADS:
     add_thread(*th)
-add_cyl([8, 0, ZS], [16, 0, ZS], 4.0, M_STEEL)                      # plain neck between the threads
-add_cyl([-132, 0, ZS], [-112, 0, ZS], 12.0, M_HUB)                  # handle hub
-ax = np.array([0.0, math.cos(math.radians(62)), math.sin(math.radians(62))])
-add_cyl(np.array([-122, 0, ZS]) - 40*ax, np.array([-122, 0, ZS]) + 40*ax, 3.6, M_STEEL)   # tommy bar
-for sgn in (-1, 1):
-    cb = np.array([-122, 0, ZS]) + sgn*40*ax
-    add_cyl(cb - 5*ax, cb + 5*ax, 6.0, M_BRASS)
-add_cyl([86, 0, ZS], [91, 0, ZS], 11.0, M_STEEL)                    # pressure pad on the slide
-add_cyl([91, 0, ZS], [122, 0, ZS], 15.0, M_SPEC)                    # specimen
+add_cyl([72, 0, ZB], [75, 0, ZB], 9.0, M_STEEL)                    # pusher flange
+add_cyl([75, 0, ZB], [104, 0, ZB], 4.0, M_BAR)                     # plunger rod
+add_cyl([100, 0, ZB], [176, 0, ZB], 13.0, M_STEEL)                 # barrel
+add_cyl([176, 0, ZB], [182, 0, ZB], 5.0, M_BRASS)                  # needle hub
+add_cyl([182, 0, ZB], [232, 0, ZB], 0.9, M_BAR)                    # needle
 
 BASE = {M_BASE: (0.42, 0.44, 0.46), M_BLOCK: (0.16, 0.20, 0.27), M_STEEL: (0.42, 0.43, 0.44),
         M_THREAD: (0.44, 0.45, 0.46), M_BAR: (0.46, 0.47, 0.48), M_HUB: (0.07, 0.07, 0.075),
@@ -241,14 +244,14 @@ def vnoise(P, scale, seed):
 def main():
     ss = args.ss
     W, H = args.W*ss, args.H*ss
-    cam = Cam([70.0, -560.0, 300.0], [6.0, -4.0, 34.0], 318.0, W, H)
+    cam = Cam([90.0, -600.0, 300.0], [36.0, -4.0, 36.0], 430.0, W, H)
     T, ID, Nrm = trace(cam)
     d = cam.rays(0, W, 0, H).reshape(H, W, 3)
     P = cam.o + T[..., None]*d
     N = Nrm.astype(np.float64)
 
     Lpos = np.array([-240.0, -360.0, 620.0])
-    lcam = Cam(Lpos, [10.0, 0.0, 25.0], 460.0, 3600, 3600)
+    lcam = Cam(Lpos, [30.0, 0.0, 25.0], 560.0, 4000, 4000)
     TL, _, _ = trace(lcam, want_normals=False, plane=False)
     Pf = P.reshape(-1, 3)
     lx, ly, lz = lcam.project(Pf)
